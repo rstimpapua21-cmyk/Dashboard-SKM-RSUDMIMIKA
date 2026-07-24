@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* Enable the in-app theme toggle instead of relying on OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ======= OPSI A: DARK THEME ======= */
+:root {
+  color-scheme: light;
+  --primary-sharp: #4f46e5;
+  --text-main: #0f172a;
+  --text-sub: #334155;
+  --text-muted: #475569;
+  --card-border: #cbd5e1;
+  --glass-border: rgba(203,213,225,0.4);
+}
+
+/* Tema gelap adalah tampilan utama untuk Opsi A. */
+:root.dark {
+  color-scheme: dark;
+  --primary-sharp: #818cf8;
+  --text-main: #f8fafc;
+  --text-sub: #e2e8f0;
+  --text-muted: #a8b6c9;
+  --card-border: #334155;
+  --glass-border: rgba(71,85,105,0.45);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html.dark body {
+  background: #020617;
+}
+
+/* Sharper contrast for components that still use standard Tailwind surfaces. */
+html.dark .bg-white {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-slate-50 {
+  background-color: #111c30 !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200 {
+  border-color: #334155 !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #dbe5f3 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #a8b6c9 !important;
+}
+
+html.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* ======= ANIMATION KEYFRAMES ======= */
+@keyframes softBlink {
+  0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 0px rgba(99,102,241,0)); }
+  50% { opacity: 0.72; transform: scale(1.04); filter: drop-shadow(0 0 8px rgba(99,102,241,0.45)); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+}
+
+@keyframes scoreBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes beaconRing {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  50% { transform: scale(1.15); opacity: 0.3; }
+  100% { transform: scale(0.9); opacity: 0.9; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-soft-blink { animation: softBlink 2.2s ease-in-out infinite; }
+.animate-glow-pulse { animation: glowPulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+.animate-score-blink { animation: scoreBlink 1.8s ease-in-out infinite; }
+.animate-beacon-ring { animation: beaconRing 2.4s ease-in-out infinite; }
+.animate-slide-up { animation: slideUp 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-fade-in { animation: fadeIn 0.35s ease-out both; }
+.animate-scale-in { animation: scaleIn 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* Staggered children */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+
+/* ======= GLASS CARD ======= */
+.glass-card {
+  background: rgba(255,255,255,0.75);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(226,232,240,0.8);
+}
+
+.dark .glass-card {
+  background: rgba(15,23,42,0.82);
+  border-color: rgba(51,65,85,0.6);
+}
+
+/* ======= SHIMMER SKELETON ======= */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ======= CUSTOM SCROLLBAR ======= */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.dark ::-webkit-scrollbar-thumb { background: #475569; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* ======= PRINT STYLES ======= */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .glass-card { background: white !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  html.dark .bg-white,
+  html.dark .bg-slate-50,
+  html.dark .bg-slate-100 { background: white !important; }
+  html.dark .text-slate-900,
+  html.dark .text-slate-800,
+  html.dark .text-slate-700,
+  html.dark .text-slate-600 { color: #0f172a !important; }
+  html.dark .text-slate-500,
+  html.dark .text-slate-400 { color: #475569 !important; }
+}
