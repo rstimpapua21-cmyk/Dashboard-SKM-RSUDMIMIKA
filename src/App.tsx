@@ -348,6 +348,9 @@ export default function App() {
             Metode IKM mengacu pada PermenPAN-RB (bobot 9 unsur × 11,11%, konversi ×25, mutu A–D).
             Dashboard otomatis menyinkronkan ulang setiap 5 menit.
           </p>
+          <p className="mt-1">
+            Created By "Fillipho Fucking Roses"
+          </p>
         </footer>
       </main>
     </div>
